@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Esmeralda ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-size:2.2em;
+  animation: fadeout 7s forwards;
+  z-index:10;
+}
+@keyframes fadeout{
+  0%{opacity:1;}
+  70%{opacity:1;}
+  100%{opacity:0; visibility:hidden;}
+}
+
+.contenido{ display:none; padding:15px; }
+
+h1{
+  font-size:2.6em;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{ text-shadow:0 0 8px pink;}
+  to{ text-shadow:0 0 25px hotpink;}
+}
+
+p{ font-size:1.15em; }
+
+.galeria{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.galeria img{
+  width:160px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,.6);
+  animation: flotar 4s ease-in-out infinite;
+}
+@keyframes flotar{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+button{
+  background:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  font-size:1.05em;
+  color:#ff1493;
+  margin:12px;
+  cursor:pointer;
+}
+
+#propuesta,#final{
+  display:none;
+  font-size:1.4em;
+  animation: aparecer 1s;
+}
+@keyframes aparecer{
+  from{opacity:0; transform:scale(.7);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:20px;
+  animation: subir 6s linear infinite;
+}
+@keyframes subir{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div id="intro">
+🎬 Nuestra Historia de Amor 🎬<br><br>
+💖 Chris & Esmeralda 💖<br><br>
+Una película hecha con el corazón ❤️
+</div>
+
+<div class="contenido" id="contenido">
+
+<h1>💖 Esmeralda 💖</h1>
+
+<p>
+Desde que llegaste a mi vida todo cambió para bien.  
+Eres mi bendición, mi alegría y mi más grande amor ❤️
+</p>
+
+<h2 id="contador"></h2>
+
+<div class="galeria">
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+  <img src="foto4.jpg">
+  <img src="foto5.jpg">
+  <img src="foto6.jpg">
+  <img src="foto7.jpg">
+  <img src="foto8.jpg">
+</div>
+
+<button onclick="mostrarPropuesta()">💍 ¿Quieres ser mi esposa?</button>
+
+<div id="propuesta">
+Esmeralda…  
+¿Quieres caminar conmigo toda la vida y ser mi esposa? ❤️
+</div>
+
+<button onclick="mostrarFinal()">💬 Respóndeme aquí</button>
+
+<div id="final">
+Te amo con todo mi corazón 💖  
+Gracias por existir 🥹  
+<br><br>
+<a href="https://wa.me/?text=Sí%20mi%20amor,%20quiero%20ser%20tu%20esposa%20❤️" target="_blank">
+<button>📱 Enviar respuesta por WhatsApp</button>
+</a>
+</div>
+
+</div>
+
+<audio autoplay loop>
+  <source src="entre-tu-y-yo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+setTimeout(()=>{
+ document.getElementById("contenido").style.display="block";
+},7000);
+
+function crearCorazon(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+}
+setInterval(crearCorazon,300);
+
+const inicio = new Date("2025-08-10");
+function contador(){
+ let ahora=new Date();
+ let diff=ahora-inicio;
+ let dias=Math.floor(diff/(1000*60*60*24));
+ let horas=Math.floor((diff/(1000*60*60))%24);
+ let minutos=Math.floor((diff/(1000*60))%60);
+ document.getElementById("contador").innerHTML =
+ `${dias} días, ${horas} horas y ${minutos} minutos juntos ❤️`;
+}
+setInterval(contador,60000);
+contador();
+
+function mostrarPropuesta(){
+ document.getElementById("propuesta").style.display="block";
+}
+
+function mostrarFinal(){
+ document.getElementById("final").style.display="block";
+}
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+
+function crearFuego(){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height/2;
+ for(let i=0;i<90;i++){
+  particles.push({
+   x,y,
+   vx:(Math.random()-0.5)*7,
+   vy:(Math.random()-0.5)*7,
+   life:100
+  });
+ }
+}
+
+function animar(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.life--;
+  ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+  ctx.fillRect(p.x,p.y,3,3);
+  if(p.life<=0) particles.splice(i,1);
+ });
+ requestAnimationFrame(animar);
+}
+
+setInterval(crearFuego,900);
+animar();
+</script>
+
+</body>
+</html>
